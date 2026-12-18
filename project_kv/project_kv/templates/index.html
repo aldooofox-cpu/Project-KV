@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Jumlah Jari Tangan Real-Time</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Deteksi Jumlah Jari Tangan</h1>
+            <p class="subtitle">Real-time menggunakan Python, OpenCV &amp; MediaPipe</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="video-card">
+                <div class="card-header">
+                    <span class="dot live"></span>
+                    <span>Kamera Webcam</span>
+                </div>
+                <div class="video-wrapper">
+                    <img id="video-feed" src="{{ url_for('video_feed') }}" alt="Live Webcam Feed">
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="card-header">
+                    <span>Hasil Deteksi</span>
+                    <span id="status-badge" class="badge idle">Menunggu tangan...</span>
+                </div>
+
+                <div class="count-display">
+                    <span id="finger-count" class="count-number">0</span>
+                    <span class="count-label">Jari Terangkat</span>
+                </div>
+
+                <div class="finger-indicators" id="finger-indicators">
+                    <span class="indicator" data-index="1">1</span>
+                    <span class="indicator" data-index="2">2</span>
+                    <span class="indicator" data-index="3">3</span>
+                    <span class="indicator" data-index="4">4</span>
+                    <span class="indicator" data-index="5">5</span>
+                </div>
+
+                <div class="hand-info">
+                    <span>Tangan terdeteksi:</span>
+                    <strong id="hand-label">-</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
